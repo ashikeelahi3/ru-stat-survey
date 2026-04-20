@@ -70,7 +70,7 @@ const NavigationMenuLink = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Link> & {
     asChild?: boolean
   }
->(({ className, asChild, ...props }, ref) => {
+>(({ className, asChild, onSelect, ...props }, ref) => {
   const Comp = asChild ? Slot : NavigationMenuPrimitive.Link
   return (
     <Comp
@@ -79,6 +79,7 @@ const NavigationMenuLink = React.forwardRef<
         "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
         className
       )}
+      onSelect={onSelect as any}
       {...props}
     />
   )
