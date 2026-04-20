@@ -11,7 +11,7 @@ export default function SurveyPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans">
+    <div className="min-h-screen bg-[var(--paper)]">
       <SurveyShell version={version} />
     </div>
   );

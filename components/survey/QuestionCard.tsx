@@ -35,15 +35,15 @@ function DemographicsOptions(
   }
 ) {
   return (
-    <div className="flex flex-wrap gap-3 mt-5">
+    <div className="flex flex-wrap gap-2 sm:gap-3 mt-4 sm:mt-5">
       {options.map((opt) => (
         <button
           key={opt}
           onClick={() => onChange(opt)}
-          className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none min-h-[40px] active:scale-95 ${
+          className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold transition-all duration-150 focus:outline-none min-h-[44px] sm:min-h-[48px] active:scale-95 ${
             value === opt
-              ? "bg-blue-600 text-white shadow-md"
-              : "bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-200"
+              ? "bg-teal-600 text-white shadow-lg shadow-teal-900/50"
+              : "bg-slate-700 text-slate-200 hover:bg-slate-600 border-2 border-slate-600 hover:border-slate-500"
           }`}
         >
           {opt}
@@ -57,14 +57,14 @@ export default function QuestionCard({ question, sectionType, scale, index, answ
   const isAnswered = answer !== undefined && answer !== null;
 
   return (
-    <div className={`bg-white rounded-lg border-2 px-6 py-6 transition-all duration-200 ${
+    <div className={`bg-slate-800 rounded-lg sm:rounded-xl border-2 px-4 sm:px-7 py-4 sm:py-7 transition-all duration-200 shadow-sm hover:shadow-md ${
       isAnswered
-        ? "border-blue-200 bg-blue-50"
-        : "border-slate-200 hover:border-slate-300"
+        ? "border-teal-500 bg-teal-900/20"
+        : "border-slate-700 hover:border-slate-600"
     }`}>
       {sectionType === "Demographics" ? (
         <>
-          <p className="text-lg font-semibold text-slate-900 leading-relaxed mb-4">
+          <p className="text-lg sm:text-xl font-semibold text-slate-100 leading-relaxed mb-4 sm:mb-5">
             {(question as DemographicsQuestion).question}
           </p>
           <DemographicsOptions
@@ -75,10 +75,10 @@ export default function QuestionCard({ question, sectionType, scale, index, answ
         </>
       ) : (
         <>
-          <p className="text-lg font-semibold text-slate-900 leading-relaxed mb-2">
+          <p className="text-lg sm:text-xl font-semibold text-slate-100 leading-relaxed mb-2 sm:mb-3">
             {(question as BilingualQuestion).questionEn}
           </p>
-          <p className="text-sm text-slate-800 font-medium leading-relaxed mb-5">
+          <p className="text-sm sm:text-base text-slate-300 font-medium leading-relaxed mb-5 sm:mb-6">
             {(question as BilingualQuestion).questionBn}
           </p>
           {sectionType === "Financial Anxiety" ? (

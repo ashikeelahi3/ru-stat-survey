@@ -2,52 +2,19 @@
 
 export function AboutSection() {
   return (
-    <section id="about" style={{ padding: '6rem 3rem' }}>
-      <div
-        style={{
-          maxWidth: '56rem',
-          margin: '0 auto',
-          display: 'grid',
-          gridTemplateColumns: '1fr 2fr',
-          gap: '4rem',
-          alignItems: 'start',
-        }}
-      >
+    <section id="about" className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+      <div className="max-w-[56rem] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16 items-start">
         {/* Left */}
         <div>
           <div className="ornament-rule">
-            <span
-              className="font-mono-dm"
-              style={{
-                fontSize: '0.6rem',
-                letterSpacing: '0.2em',
-                color: 'var(--teal)',
-              }}
-            >
+            <span className="font-mono-dm text-sm tracking-[0.2em] text-teal-400">
               ◆
             </span>
           </div>
-          <h2
-            className="font-playfair"
-            style={{
-              fontSize: '1.85rem',
-              fontWeight: 600,
-              lineHeight: 1.2,
-              color: 'var(--ink)',
-              fontStyle: 'italic',
-            }}
-          >
+          <h2 className="font-playfair text-[1.5rem] sm:text-[1.85rem] font-semibold leading-[1.2] text-slate-100 italic">
             About the study
           </h2>
-          <p
-            style={{
-              marginTop: '1rem',
-              fontSize: '0.8rem',
-              lineHeight: 1.7,
-              color: 'var(--ink-light)',
-              fontWeight: 300,
-            }}
-          >
+          <p className="mt-4 text-sm leading-[1.7] text-slate-400 font-light">
             4th year undergraduate research
             <br />
             Dept. of Statistics
@@ -59,63 +26,41 @@ export function AboutSection() {
         </div>
 
         {/* Right */}
-        <div
-          style={{
-            fontSize: '1rem',
-            lineHeight: 1.85,
-            color: 'var(--ink-mid)',
-            fontWeight: 300,
-          }}
-        >
+        <div className="text-sm sm:text-base leading-[1.85] text-slate-300 font-light">
           <p>
             Financial pressures and psychological stress are closely intertwined
             for university students — yet how they influence each other remains
             underexplored in the Bangladeshi academic context. This study
             investigates the relationship between{' '}
-            <strong style={{ fontWeight: 600, color: 'var(--ink)' }}>
+            <strong className="font-semibold text-slate-100">
               financial anxiety
             </strong>{' '}
             and{' '}
-            <strong style={{ fontWeight: 600, color: 'var(--ink)' }}>
+            <strong className="font-semibold text-slate-100">
               perceived stress
             </strong>{' '}
             among students at Rajshahi University.
           </p>
-          <p style={{ marginTop: '1.25rem' }}>
+          <p className="mt-5">
             By completing this short questionnaire, you help build a clearer
             picture of student wellbeing. Results will be used exclusively for
             academic research and may contribute to future student support
             initiatives.
           </p>
-          <p style={{ marginTop: '1.25rem' }}>
+          <p className="mt-5">
             Participation is entirely voluntary. You may stop at any time. No
             personally identifying information beyond basic academic details is
             collected.
           </p>
 
           {/* Dept note */}
-          <div
-            style={{
-              marginTop: '2rem',
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '0.75rem',
-              padding: '0.9rem 1.1rem',
-              borderRadius: '10px',
-              border: '1px solid var(--teal-border)',
-              background: 'var(--teal-light)',
-            }}
-          >
+          <div className="mt-8 flex items-start gap-3 p-4 rounded-[10px] border border-teal-800 bg-teal-950/50">
             <svg
               width="16"
               height="16"
               fill="none"
               viewBox="0 0 16 16"
-              style={{
-                color: 'var(--teal)',
-                flexShrink: 0,
-                marginTop: '0.1rem',
-              }}
+              className="text-teal-400 shrink-0 mt-0.5"
             >
               <circle
                 cx="8"
@@ -131,13 +76,7 @@ export function AboutSection() {
                 strokeLinecap="round"
               />
             </svg>
-            <p
-              style={{
-                fontSize: '0.82rem',
-                color: 'var(--teal)',
-                lineHeight: 1.6,
-              }}
-            >
+            <p className="text-sm text-teal-300 leading-[1.6]">
               All responses are completely confidential and will only be used
               for research purposes within the Department of Statistics,
               Rajshahi University.

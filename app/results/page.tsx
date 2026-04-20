@@ -16,8 +16,8 @@ export default async function ResultsPage({ searchParams }: Props) {
 
   if (pssScore == null || pfasScore == null || isNaN(pssScore) || isNaN(pfasScore)) {
     return (
-      <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4">
-        <p className="text-base text-slate-500">Results not found.</p>
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center px-4">
+        <p className="text-base text-slate-400">Results not found.</p>
       </div>
     );
   }
@@ -26,17 +26,26 @@ export default async function ResultsPage({ searchParams }: Props) {
   const pfasInterp = interpretPfas(pfasScore);
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-900">
       {/* Header banner */}
-      <div className="bg-gradient-to-br from-slate-900 to-slate-800 px-5 pt-10 pb-8">
-        <p className="text-sm font-bold tracking-widest text-emerald-400 uppercase mb-2">Survey Complete</p>
-        <h1 className="text-3xl font-extrabold text-white leading-snug">Your Results</h1>
-        <p className="text-base text-slate-400 mt-1">
-          আপনার ফলাফল · <span className="text-slate-300 font-medium">Version {version}</span>
-        </p>
+      <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 px-4 sm:px-5 pt-12 sm:pt-16 pb-10 sm:pb-12 border-b border-slate-700">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 mb-4">
+            <svg className="w-4 h-4 text-teal-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+            </svg>
+            <span className="text-sm font-bold tracking-wide text-teal-400 uppercase">Survey Complete</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-3">
+            Your Results
+          </h1>
+          <p className="text-base sm:text-lg text-slate-400">
+            আপনার ফলাফল · <span className="text-slate-300 font-semibold">Version {version}</span>
+          </p>
+        </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 pt-5 pb-16 flex flex-col gap-4">
+      <div className="max-w-2xl mx-auto px-4 sm:px-5 pt-8 sm:pt-10 pb-16 flex flex-col gap-6">
         <ScoreCard
           titleEn="Perceived Stress Scale (PSS-10)"
           titleBn="অনুভূত চাপ পরিমাপ"
@@ -54,15 +63,20 @@ export default async function ResultsPage({ searchParams }: Props) {
           interpretation={pfasInterp}
         />
 
-        <div className="flex justify-end">
+        <div className="flex justify-center sm:justify-end mt-2">
           <ShareButton />
         </div>
 
         <ScaleRationale />
 
-        <p className="text-center text-xs text-slate-400 mt-2 pb-safe-bottom">
-          Department of Statistics, Rajshahi University
-        </p>
+        <div className="flex items-center justify-center gap-2 mt-4 pb-safe-bottom">
+          <svg className="w-4 h-4 text-slate-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clipRule="evenodd" />
+          </svg>
+          <p className="text-sm text-slate-500 font-medium">
+            Department of Statistics, Rajshahi University
+          </p>
+        </div>
       </div>
     </div>
   );

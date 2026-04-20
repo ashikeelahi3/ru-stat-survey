@@ -2,75 +2,23 @@
 
 export function CTASection() {
   return (
-    <section
-      style={{
-        padding: '7rem 3rem',
-        borderTop: '1px solid var(--rule)',
-        textAlign: 'center',
-        background: 'rgba(255,255,255,0.3)',
-      }}
-    >
-      <div style={{ maxWidth: '38rem', margin: '0 auto' }}>
+    <section className="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 border-t border-slate-700 text-center bg-slate-900/30">
+      <div className="max-w-[38rem] mx-auto">
         <div className="ornament-rule">
-          <span
-            className="font-mono-dm"
-            style={{
-              fontSize: '0.6rem',
-              letterSpacing: '0.2em',
-              color: 'var(--teal)',
-            }}
-          >
+          <span className="font-mono-dm text-sm tracking-[0.2em] text-teal-400">
             ◆
           </span>
         </div>
-        <h2
-          className="font-playfair"
-          style={{
-            fontSize: '2.4rem',
-            fontWeight: 700,
-            lineHeight: 1.1,
-            color: 'var(--ink)',
-            marginBottom: '1.25rem',
-          }}
-        >
+        <h2 className="font-playfair text-[2rem] sm:text-[2.4rem] font-bold leading-[1.1] text-slate-100 mb-4 sm:mb-5">
           Ready to participate?
         </h2>
-        <p
-          style={{
-            fontSize: '0.95rem',
-            lineHeight: 1.8,
-            color: 'var(--ink-mid)',
-            fontWeight: 300,
-            marginBottom: '2.5rem',
-          }}
-        >
+        <p className="text-sm sm:text-base leading-[1.8] text-slate-300 font-light mb-8 sm:mb-10">
           Takes about 8 minutes. No login needed. You'll see your personal
           results as soon as you finish.
         </p>
         <a
           href="/survey"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.65rem',
-            padding: '1rem 2.25rem',
-            borderRadius: '14px',
-            background: 'var(--teal)',
-            color: 'white',
-            fontSize: '0.95rem',
-            fontWeight: 600,
-            textDecoration: 'none',
-            letterSpacing: '0.01em',
-            transition: 'opacity 0.2s, transform 0.15s',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.opacity = '0.88';
-            e.currentTarget.style.transform = 'translateY(-2px)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.opacity = '1';
-            e.currentTarget.style.transform = 'none';
-          }}
+          className="inline-flex items-center gap-2 sm:gap-2.5 px-7 sm:px-9 py-3 sm:py-4 rounded-xl sm:rounded-[14px] bg-teal-600 text-white text-sm sm:text-base font-semibold no-underline tracking-[0.01em] transition-all hover:opacity-90 hover:-translate-y-0.5"
         >
           Start the survey
           <svg width="15" height="15" fill="none" viewBox="0 0 15 15">
@@ -83,25 +31,12 @@ export function CTASection() {
             />
           </svg>
         </a>
-        <div
-          style={{
-            marginTop: '1.5rem',
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '1.5rem',
-          }}
-        >
+        <div className="mt-5 sm:mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
           {['Anonymous', 'Confidential', '~8 minutes', 'No login'].map(
             (tag) => (
               <span
                 key={tag}
-                className="font-mono-dm"
-                style={{
-                  fontSize: '0.62rem',
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink-light)',
-                }}
+                className="font-mono-dm text-xs tracking-[0.12em] uppercase text-slate-400"
               >
                 {tag}
               </span>

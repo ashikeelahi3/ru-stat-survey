@@ -10,9 +10,9 @@ import StudentInfoForm from "./StudentInfoForm";
 const VERSION_ORDER: Record<string, number[]> = { A: [0, 2, 1], B: [0, 1, 2] };
 
 const SECTION_ACCENT: Record<string, { bg: string; text: string; dot: string }> = {
-  Demographics:               { bg: "bg-violet-50",  text: "text-violet-700", dot: "bg-violet-400" },
-  "Financial Anxiety":        { bg: "bg-amber-50",   text: "text-amber-700",  dot: "bg-amber-400"  },
-  "Perceived Stress (PSS-10)":{ bg: "bg-sky-50",     text: "text-sky-700",    dot: "bg-sky-400"    },
+  Demographics:               { bg: "bg-violet-900/30",  text: "text-violet-300", dot: "bg-violet-400" },
+  "Financial Anxiety":        { bg: "bg-amber-900/30",   text: "text-amber-300",  dot: "bg-amber-400"  },
+  "Perceived Stress (PSS-10)":{ bg: "bg-sky-900/30",     text: "text-sky-300",    dot: "bg-sky-400"    },
 };
 
 const sectionTitles = questionnaireData.surveySections.map((s) => s.sectionTitle);
@@ -37,7 +37,7 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
   ).length;
   const allAnswered = sectionAnswered === questions.length;
   const isLastSection = currentSection === sectionOrder.length - 1;
-  const accent = SECTION_ACCENT[section.sectionTitle] ?? { bg: "bg-slate-50", text: "text-slate-700", dot: "bg-slate-400" };
+  const accent = SECTION_ACCENT[section.sectionTitle] ?? { bg: "bg-slate-800/30", text: "text-slate-300", dot: "bg-slate-400" };
 
   function handleAnswer(questionId: string, val: number | string) {
     setAnswers((prev) => ({ ...prev, [`${sectionIdx}-${questionId}`]: val }));
@@ -46,14 +46,14 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
   function handleNext() {
     if (!isLastSection) {
       setCurrentSection((s) => s + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
 
   function handleBack() {
     if (currentSection > 0) {
       setCurrentSection((s) => s - 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
 
@@ -73,7 +73,7 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-900">
       <ProgressBar
         totalSections={sectionOrder.length}
         currentSection={currentSection}
@@ -83,22 +83,22 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
         sectionTitles={sectionTitles}
       />
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 pt-8 pb-32">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-20 sm:pb-24">
         {/* Section header */}
-        <div className={`${accent.bg} rounded-lg px-6 py-6 mb-10 border-l-4 border-blue-600`}>
-          <h2 className="text-3xl font-bold text-slate-900 mb-3">
+        <div className={`${accent.bg} rounded-lg sm:rounded-xl px-4 sm:px-6 py-4 sm:py-5 mb-6 sm:mb-8 border-l-4 border-teal-500 shadow-sm`}>
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-100 mb-2 sm:mb-3">
             {section.sectionTitle}
           </h2>
-          <p className="text-base text-slate-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             {section.instructions}
           </p>
         </div>
 
         {/* Question cards */}
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {questions.map((q, i) => (
             <div key={q.id}>
-              <div className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2">
+              <div className="text-[0.65rem] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
                 Question {i + 1}
               </div>
               <QuestionCard
@@ -115,32 +115,32 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
       </div>
 
       {/* Fixed bottom nav */}
-      <div className="fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 px-6 sm:px-8 py-4" style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}>
-        <div className="max-w-3xl mx-auto flex items-center justify-between gap-4">
+      <div className="fixed bottom-0 inset-x-0 z-20 bg-slate-800 border-t border-slate-700 px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xl" style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}>
+        <div className="max-w-3xl mx-auto flex items-center justify-between gap-2">
           {/* Progress dots */}
-          <div className="flex items-center gap-2">
-            <div className="flex gap-1.5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex gap-1">
               {questions.map((q, i) => (
                 <div
                   key={i}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all duration-300 ${
                     answers[`${sectionIdx}-${q.id}`] !== undefined
-                      ? "bg-blue-600"
-                      : "bg-slate-300"
+                      ? "bg-teal-500 scale-110"
+                      : "bg-slate-600"
                   }`}
                 />
               ))}
             </div>
-            <span className="text-sm text-slate-600 ml-2">
-              <span className="font-semibold text-slate-900">{sectionAnswered}</span>/{questions.length}
+            <span className="text-xs sm:text-sm text-slate-300">
+              <span className="font-bold text-slate-100">{sectionAnswered}</span>/{questions.length}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {currentSection > 0 && (
               <button
                 onClick={handleBack}
-                className="px-6 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-900 hover:bg-slate-50 active:scale-95 transition-all focus:outline-none"
+                className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-md sm:rounded-lg border border-slate-600 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700 active:scale-95 transition-all focus:outline-none"
               >
                 Back
               </button>
@@ -148,10 +148,10 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
             <button
               onClick={isLastSection ? handleSubmit : handleNext}
               disabled={!allAnswered || submitting}
-              className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all focus:outline-none active:scale-95 ${
+              className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-bold transition-all focus:outline-none active:scale-95 ${
                 allAnswered && !submitting
-                  ? "bg-blue-600 text-white hover:bg-blue-700 shadow-sm"
-                  : "bg-slate-100 text-slate-400 cursor-not-allowed"
+                  ? "bg-teal-600 text-white hover:bg-teal-700 shadow-lg shadow-teal-900/50"
+                  : "bg-slate-700 text-slate-500 cursor-not-allowed"
               }`}
             >
               {isLastSection ? (submitting ? "Submitting…" : "Submit") : "Next"}

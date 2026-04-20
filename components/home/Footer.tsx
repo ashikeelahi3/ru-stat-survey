@@ -2,65 +2,25 @@
 
 export function Footer() {
   return (
-    <footer
-      style={{
-        padding: '2rem 3rem',
-        borderTop: '1px solid var(--rule)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '1rem',
-      }}
-    >
-      <div>
-        <p
-          className="font-mono-dm"
-          style={{
-            fontSize: '0.62rem',
-            letterSpacing: '0.15em',
-            textTransform: 'uppercase',
-            color: 'var(--ink-light)',
-          }}
-        >
+    <footer className="py-6 sm:py-8 px-4 sm:px-8 lg:px-12 border-t border-slate-700 flex flex-col sm:flex-row items-center sm:items-center justify-between flex-wrap gap-4">
+      <div className="text-center sm:text-left">
+        <p className="font-mono-dm text-xs tracking-[0.15em] uppercase text-slate-400">
           Department of Statistics · Rajshahi University
         </p>
-        <p
-          className="font-mono-dm"
-          style={{
-            fontSize: '0.6rem',
-            letterSpacing: '0.1em',
-            color: 'var(--rule)',
-            marginTop: '0.25rem',
-          }}
-        >
+        <p className="font-mono-dm text-xs tracking-[0.1em] text-slate-600 mt-1">
           4th year undergraduate research · 2024–25
         </p>
       </div>
-      <div style={{ display: 'flex', gap: '1.5rem' }}>
+      <div className="flex gap-4 sm:gap-6">
         <a
           href="/about"
-          className="ul-link font-mono-dm"
-          style={{
-            fontSize: '0.62rem',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--ink-light)',
-            textDecoration: 'none',
-          }}
+          className="ul-link font-mono-dm text-xs tracking-[0.12em] uppercase text-slate-400 no-underline"
         >
           About the researcher
         </a>
         <a
           href="/admin"
-          className="ul-link font-mono-dm"
-          style={{
-            fontSize: '0.62rem',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--ink-light)',
-            textDecoration: 'none',
-          }}
+          className="ul-link font-mono-dm text-xs tracking-[0.12em] uppercase text-slate-400 no-underline"
         >
           Admin
         </a>
