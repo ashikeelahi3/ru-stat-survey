@@ -13,7 +13,9 @@ export function Footer() {
       </div>
       <div className="flex gap-4 sm:gap-6">
         <a
-          href="/about"
+          href="https://ashikeelahi3.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="ul-link font-mono-dm text-xs tracking-[0.12em] uppercase text-slate-400 no-underline"
         >
           About the researcher

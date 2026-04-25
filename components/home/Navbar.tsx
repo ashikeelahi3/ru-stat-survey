@@ -15,12 +15,13 @@ export function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 lg:px-12 py-3 sm:py-4 flex items-center justify-between transition-all duration-300 ${
-        scrolled
-          ? 'nav-scrolled'
-          : 'border-b border-transparent bg-transparent'
+        scrolled ? "nav-scrolled" : "border-b border-transparent bg-transparent"
       }`}
     >
-      <Link href="/" className="font-mono-dm text-xs sm:text-sm tracking-widest uppercase text-teal-400 font-semibold">
+      <Link
+        href="/"
+        className="font-mono-dm text-xs sm:text-sm tracking-widest uppercase text-teal-400 font-semibold"
+      >
         RU · Statistics
       </Link>
 
@@ -39,6 +40,16 @@ export function Navbar() {
             className="text-sm sm:text-base font-medium text-slate-300 transition-colors hover:text-teal-400"
           >
             How it works
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="https://ashikeelahi3.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm sm:text-base font-medium text-slate-300 transition-colors hover:text-teal-400"
+          >
+            About the researcher
           </Link>
         </li>
       </ul>
