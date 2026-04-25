@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { questionnaireData } from "@/data/questionnaire";
 import ProgressBar from "@/components/shared/ProgressBar";
@@ -25,12 +25,58 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
   const [currentSection, setCurrentSection] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number | string>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [shuffledQuestions, setShuffledQuestions] = useState<Record<number, any[]>>({});
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem("survey_response");
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data.version === version) {
+        setStudentInfo(data.studentInfo || null);
+        setCurrentSection(data.currentSection || 0);
+        setAnswers(data.answers || {});
+        setShuffledQuestions(data.shuffledQuestions || {});
+      }
+    }
+    
+    // Initialize shuffled questions for Financial Anxiety section if not already done
+    if (!saved || !JSON.parse(saved).shuffledQuestions) {
+      const financialAnxietyIdx = 1; // Index in surveySections array
+      const section = questionnaireData.surveySections[financialAnxietyIdx];
+      const questions = [...section.questions];
+      
+      // Find attention check and regular questions
+      const attentionCheckIdx = questions.findIndex(q => 'attentionCheck' in q && q.attentionCheck);
+      if (attentionCheckIdx !== -1) {
+        const [attentionCheck] = questions.splice(attentionCheckIdx, 1);
+        // Insert at random position (not first or last)
+        const randomPos = Math.floor(Math.random() * (questions.length - 1)) + 1;
+        questions.splice(randomPos, 0, attentionCheck);
+      }
+      
+      setShuffledQuestions({ [financialAnxietyIdx]: questions });
+    }
+  }, [version]);
+
+  // Save to localStorage whenever data changes
+  useEffect(() => {
+    if (studentInfo || Object.keys(answers).length > 0) {
+      localStorage.setItem("survey_response", JSON.stringify({
+        version,
+        studentInfo,
+        currentSection,
+        answers,
+        shuffledQuestions
+      }));
+    }
+  }, [version, studentInfo, currentSection, answers, shuffledQuestions]);
 
   if (!studentInfo) return <StudentInfoForm onSubmit={setStudentInfo} />;
 
   const sectionIdx = sectionOrder[currentSection];
   const section = questionnaireData.surveySections[sectionIdx];
-  const questions = section.questions;
+  const questions = shuffledQuestions[sectionIdx] || section.questions;
 
   const sectionAnswered = questions.filter(
     (q) => answers[`${sectionIdx}-${q.id}`] !== undefined
@@ -63,10 +109,11 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
       const res = await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ version, answers }),
+        body: JSON.stringify({ version, studentInfo, answers }),
       });
       const { pfasScore, pssScore } = await res.json();
-      router.push(`/results?pss=${pssScore}&pfas=${pfasScore}&version=${version}`);
+      localStorage.removeItem("survey_response");
+      router.push(`/results?pss=${pssScore}&pfas=${pfasScore}`);
     } catch {
       setSubmitting(false);
     }
@@ -96,21 +143,26 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
 
         {/* Question cards */}
         <div className="space-y-4 sm:space-y-6">
-          {questions.map((q, i) => (
-            <div key={q.id}>
-              <div className="text-[0.65rem] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                Question {i + 1}
+          {questions.map((q, i) => {
+            const isAttentionCheck = 'attentionCheck' in q && q.attentionCheck;
+            return (
+              <div key={q.id}>
+                {!isAttentionCheck && (
+                  <div className="text-[0.65rem] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                    Question {i + 1 - questions.slice(0, i + 1).filter(q => 'attentionCheck' in q && q.attentionCheck).length}
+                  </div>
+                )}
+                <QuestionCard
+                  question={q}
+                  sectionType={section.sectionTitle}
+                  scale={"scale" in section ? section.scale : undefined}
+                  index={i}
+                  answer={answers[`${sectionIdx}-${q.id}`]}
+                  onAnswer={(val) => handleAnswer(q.id, val)}
+                />
               </div>
-              <QuestionCard
-                question={q}
-                sectionType={section.sectionTitle}
-                scale={"scale" in section ? section.scale : undefined}
-                index={i}
-                answer={answers[`${sectionIdx}-${q.id}`]}
-                onAnswer={(val) => handleAnswer(q.id, val)}
-              />
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

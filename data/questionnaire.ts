@@ -16,6 +16,7 @@ export interface FinancialAnxietyQuestion {
   questionEn: string;
   questionBn: string;
   reverse?: boolean;
+  attentionCheck?: boolean;
 }
 
 export interface PerceivedStressQuestion {
@@ -55,6 +56,13 @@ export interface StudentInfoField {
   label: string;
   labelBn?: string;
   optional?: boolean;
+  type?: "text" | "number" | "email";
+  validation?: {
+    min?: number;
+    max?: number;
+    pattern?: string;
+    message?: string;
+  };
 }
 
 export interface QuestionnaireData {
@@ -78,11 +86,41 @@ export const questionnaireData: QuestionnaireData = {
 
   // ── Student information fields (shown on the pre-survey info form) ──────────
   studentInformation: [
-    { label: "Name", labelBn: "নাম" },
-    { label: "Permanent Address", labelBn: "স্থায়ী ঠিকানা", optional: true },
-    { label: "Age", labelBn: "বয়স" },
-    { label: "Department", labelBn: "বিভাগ" },
-    { label: "Year", labelBn: "বর্ষ" },
+    { 
+      label: "Name", 
+      labelBn: "নাম",
+      type: "text",
+      validation: {
+        pattern: "^[a-zA-Z\\s.]+$",
+        message: "Name should only contain letters and spaces"
+      }
+    },
+    { 
+      label: "Permanent Address", 
+      labelBn: "স্থায়ী ঠিকানা", 
+      optional: true,
+      type: "text"
+    },
+    { 
+      label: "Age", 
+      labelBn: "বয়স",
+      type: "number",
+      validation: {
+        min: 16,
+        max: 50,
+        message: "Age must be between 16 and 50"
+      }
+    },
+    { 
+      label: "Department", 
+      labelBn: "বিভাগ",
+      type: "text"
+    },
+    { 
+      label: "Session", 
+      labelBn: "সেশন",
+      type: "text"
+    },
   ],
 
   surveySections: [
@@ -139,7 +177,7 @@ export const questionnaireData: QuestionnaireData = {
           options: ["2 - 3", "4 - 5", "6 - 7", "8 or more"],
         },
 
-        // ── Father ────────────────────────────────────────────────────────────
+        // ── Parental education and occupation ─────────────────────────────────
         {
           id: "7",
           question: "Father's educational qualification",
@@ -154,6 +192,19 @@ export const questionnaireData: QuestionnaireData = {
         },
         {
           id: "8",
+          question: "Mother's educational qualification",
+          options: [
+            "No formal education",
+            "Primary",
+            "SSC",
+            "HSC",
+            "Graduation",
+            "Prefer not to say",
+          ],
+        },
+
+        {
+          id: "9",
           question: "Father's occupation",
           options: [
             "Agriculture",
@@ -164,21 +215,6 @@ export const questionnaireData: QuestionnaireData = {
             "Day labour",
             "Retired",
             "Other",
-            "Prefer not to say"
-          ],
-        },
-
-        // ── Mother ────────────────────────────────────────────────────────────
-        {
-          id: "9",
-          question:
-            "Mother's educational qualification",
-          options: [
-            "No formal education",
-            "Primary",
-            "SSC",
-            "HSC",
-            "Graduation",
             "Prefer not to say",
           ],
         },
@@ -193,7 +229,7 @@ export const questionnaireData: QuestionnaireData = {
             "Private service",
             "Self-employed",
             "Other",
-            "Prefer not to say"
+            "Prefer not to say",
           ],
         },
       ],
@@ -248,6 +284,12 @@ export const questionnaireData: QuestionnaireData = {
           id: "07",
           questionEn: "I feel insecure about my finances.",
           questionBn: "আমি আমার আর্থিক বিষয়ে নিরাপত্তাহীনতা অনুভব করি।",
+        },
+        {
+          id: "AC",
+          questionEn: "Attention check: Please select 4 for this question.",
+          questionBn: "মনোযোগ পরীক্ষা: এই প্রশ্নের জন্য অনুগ্রহ করে 4 নির্বাচন করুন।",
+          attentionCheck: true,
         },
       ],
     },

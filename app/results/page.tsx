@@ -2,6 +2,7 @@ import { interpretPfas, interpretPss } from "@/lib/scoring/interpret";
 import ScoreCard from "@/components/results/ScoreCard";
 import ScaleRationale from "@/components/results/ScaleRationale";
 import ShareButton from "@/components/results/ShareButton";
+import Link from "next/link";
 
 interface Props {
   searchParams: Promise<{ pss?: string; pfas?: string; version?: string; id?: string }>;
@@ -40,7 +41,7 @@ export default async function ResultsPage({ searchParams }: Props) {
             Your Results
           </h1>
           <p className="text-base sm:text-lg text-slate-400">
-            আপনার ফলাফল · <span className="text-slate-300 font-semibold">Version {version}</span>
+            আপনার ফলাফল
           </p>
         </div>
       </div>
@@ -63,7 +64,25 @@ export default async function ResultsPage({ searchParams }: Props) {
           interpretation={pfasInterp}
         />
 
-        <div className="flex justify-center sm:justify-end mt-2">
+        <div className="flex justify-center sm:justify-end gap-3 mt-2">
+          <Link
+            href="/"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-600 bg-slate-800 text-sm sm:text-base font-semibold text-slate-300 hover:bg-slate-700 hover:border-slate-500 transition-all active:scale-95"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Go to Home
+          </Link>
+          <Link
+            href="/survey"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-teal-600 bg-teal-600 text-sm sm:text-base font-semibold text-white hover:bg-teal-700 hover:border-teal-700 transition-all active:scale-95"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Take Survey Again
+          </Link>
           <ShareButton />
         </div>
 

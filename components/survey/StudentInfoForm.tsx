@@ -18,20 +18,77 @@ const FIELD_ICONS: Record<string, string> = {
 export default function StudentInfoForm({ onSubmit }: StudentInfoFormProps) {
   const fields = questionnaireData.studentInformation;
   const [values, setValues] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [focused, setFocused] = useState<string | null>(null);
 
   const requiredFields = fields.filter((f) => !f.optional);
   const filledCount = fields.filter((f) => values[f.label]?.trim()).length;
   const allFilled = requiredFields.every((f) => values[f.label]?.trim());
+  const hasErrors = Object.keys(errors).length > 0;
 
-  function handleChange(field: string, val: string) {
-    setValues((prev) => ({ ...prev, [field]: val }));
+  function validateField(field: typeof fields[0], value: string): string | null {
+    if (!field.optional && !value.trim()) {
+      return `${field.label} is required`;
+    }
+    
+    if (value.trim() && field.validation) {
+      const { min, max, pattern, message } = field.validation;
+      
+      if (field.type === "number") {
+        const num = Number(value);
+        if (isNaN(num)) return "Please enter a valid number";
+        if (min !== undefined && num < min) return message || `Minimum value is ${min}`;
+        if (max !== undefined && num > max) return message || `Maximum value is ${max}`;
+      }
+      
+      if (pattern && !new RegExp(pattern).test(value)) {
+        return message || "Invalid format";
+      }
+    }
+    
+    return null;
+  }
+
+  function handleChange(field: typeof fields[0], val: string) {
+    setValues((prev) => ({ ...prev, [field.label]: val }));
+    
+    // Clear error when user starts typing
+    if (errors[field.label]) {
+      setErrors((prev) => {
+        const newErrors = { ...prev };
+        delete newErrors[field.label];
+        return newErrors;
+      });
+    }
+  }
+
+  function handleBlur(field: typeof fields[0]) {
+    const value = values[field.label] || "";
+    const error = validateField(field, value);
+    
+    if (error) {
+      setErrors((prev) => ({ ...prev, [field.label]: error }));
+    }
   }
 
   function handleSubmit() {
+    // Validate all fields
+    const newErrors: Record<string, string> = {};
+    fields.forEach((field) => {
+      const value = values[field.label] || "";
+      const error = validateField(field, value);
+      if (error) {
+        newErrors[field.label] = error;
+      }
+    });
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
     if (allFilled) {
       onSubmit(values);
-      // Scroll to top when starting survey
       setTimeout(() => {
         window.scrollTo({ top: 0, behavior: "instant" });
       }, 0);
@@ -64,49 +121,70 @@ export default function StudentInfoForm({ onSubmit }: StudentInfoFormProps) {
         </p>
 
         <div className="flex flex-col gap-3 sm:gap-4">
-          {fields.map(({ label, optional }) => {
+          {fields.map((field) => {
+            const { label, optional, type } = field;
             const isFocused = focused === label;
             const isFilled = !!values[label]?.trim();
+            const hasError = !!errors[label];
             return (
-              <div
-                key={label}
-                className={`bg-slate-800 rounded-xl sm:rounded-2xl border-2 px-4 sm:px-5 py-4 sm:py-5 transition-all duration-200 ${
-                  isFocused
-                    ? "border-teal-500 shadow-xl shadow-teal-900/30 ring-4 ring-teal-900/30"
-                    : isFilled
-                    ? "border-teal-600 shadow-md"
-                    : "border-slate-700 shadow-sm"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <span className="text-xl sm:text-2xl flex-shrink-0">{FIELD_ICONS[label] ?? "✏️"}</span>
-                  <div className="flex-1 min-w-0">
-                    <label className="block text-xs sm:text-sm font-extrabold text-slate-400 uppercase tracking-widest mb-1 sm:mb-1.5 flex items-center gap-1.5">
-                      {label}
-                      {optional && (
-                        <span className="normal-case font-normal text-slate-500 tracking-normal">(optional)</span>
-                      )}
-                    </label>
-                    <input
-                      type="text"
-                      value={values[label] ?? ""}
-                      onChange={(e) => handleChange(label, e.target.value)}
-                      onFocus={() => setFocused(label)}
-                      onBlur={() => setFocused(null)}
-                      placeholder={`Enter your ${label.toLowerCase()}`}
-                      className="w-full text-base sm:text-lg font-semibold text-slate-100 placeholder-slate-600 bg-transparent border-none outline-none"
-                      autoComplete="off"
-                      autoCorrect="off"
-                      autoCapitalize="words"
-                    />
+              <div key={label}>
+                <div
+                  className={`bg-slate-800 rounded-xl sm:rounded-2xl border-2 px-4 sm:px-5 py-4 sm:py-5 transition-all duration-200 ${
+                    hasError
+                      ? "border-red-500 shadow-xl shadow-red-900/30"
+                      : isFocused
+                      ? "border-teal-500 shadow-xl shadow-teal-900/30 ring-4 ring-teal-900/30"
+                      : isFilled
+                      ? "border-teal-600 shadow-md"
+                      : "border-slate-700 shadow-sm"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <span className="text-xl sm:text-2xl flex-shrink-0">{FIELD_ICONS[label] ?? "✏️"}</span>
+                    <div className="flex-1 min-w-0">
+                      <label className="block text-xs sm:text-sm font-extrabold text-slate-400 uppercase tracking-widest mb-1 sm:mb-1.5 flex items-center gap-1.5">
+                        {label}
+                        {optional && (
+                          <span className="normal-case font-normal text-slate-500 tracking-normal">(optional)</span>
+                        )}
+                      </label>
+                      <input
+                        type={type === "number" ? "text" : "text"}
+                        inputMode={type === "number" ? "numeric" : "text"}
+                        value={values[label] ?? ""}
+                        onChange={(e) => handleChange(field, e.target.value)}
+                        onFocus={() => setFocused(label)}
+                        onBlur={() => {
+                          setFocused(null);
+                          handleBlur(field);
+                        }}
+                        placeholder={`Enter your ${label.toLowerCase()}`}
+                        className="w-full text-base sm:text-lg font-semibold text-slate-100 placeholder-slate-600 bg-transparent border-none outline-none"
+                        autoComplete="off"
+                        autoCorrect="off"
+                        autoCapitalize="words"
+                      />
+                    </div>
+                    {isFilled && !hasError && (
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-teal-500 flex-shrink-0" fill="none" viewBox="0 0 16 16">
+                        <circle cx="8" cy="8" r="8" fill="#14b8a6" opacity="0.2" />
+                        <path d="M5 8l2.5 2.5 4-4" stroke="#14b8a6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                    {hasError && (
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-red-500 flex-shrink-0" fill="none" viewBox="0 0 16 16">
+                        <circle cx="8" cy="8" r="8" fill="#ef4444" opacity="0.2" />
+                        <path d="M8 5v3m0 2v1" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" />
+                      </svg>
+                    )}
                   </div>
-                  {isFilled && (
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-teal-500 flex-shrink-0" fill="none" viewBox="0 0 16 16">
-                      <circle cx="8" cy="8" r="8" fill="#14b8a6" opacity="0.2" />
-                      <path d="M5 8l2.5 2.5 4-4" stroke="#14b8a6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  )}
                 </div>
+                {hasError && (
+                  <p className="text-xs sm:text-sm text-red-400 mt-1.5 ml-1 flex items-center gap-1.5">
+                    <span>⚠️</span>
+                    {errors[label]}
+                  </p>
+                )}
               </div>
             );
           })}
@@ -131,9 +209,9 @@ export default function StudentInfoForm({ onSubmit }: StudentInfoFormProps) {
           </div>
           <button
             onClick={handleSubmit}
-            disabled={!allFilled}
+            disabled={!allFilled || hasErrors}
             className={`flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-lg sm:rounded-xl text-base sm:text-lg font-bold transition-all duration-200 min-h-[44px] sm:min-h-[52px] ${
-              allFilled
+              allFilled && !hasErrors
                 ? "bg-teal-600 text-white hover:bg-teal-700 active:scale-95 shadow-lg shadow-teal-900/50"
                 : "bg-slate-700 text-slate-500 cursor-not-allowed"
             }`}
