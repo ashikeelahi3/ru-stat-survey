@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Playfair_Display, Source_Serif_4, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
+import StructuredData from "@/components/shared/StructuredData";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,8 +38,33 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Financial Anxiety & Stress Survey",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  title: {
+    default: "Financial Anxiety & Stress Survey | Rajshahi University",
+    template: "%s | RU Stat Survey"
+  },
   description: "A research questionnaire on financial anxiety and perceived stress among university students, conducted by the Department of Statistics, Rajshahi University.",
+  keywords: ["financial anxiety", "stress survey", "university students", "mental health", "Rajshahi University", "statistics research"],
+  authors: [{ name: "Department of Statistics, Rajshahi University" }],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "RU Stat Survey",
+    title: "Financial Anxiety & Stress Survey",
+    description: "Research on financial anxiety and perceived stress among university students.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Financial Anxiety & Stress Survey",
+    description: "Research on financial anxiety and perceived stress among university students.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
+  },
 };
 
 export default function RootLayout({
@@ -51,6 +77,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} ${sourceSerif.variable} ${dmMono.variable} h-full antialiased`}
     >
+      <head>
+        <StructuredData />
+      </head>
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
           {children}
