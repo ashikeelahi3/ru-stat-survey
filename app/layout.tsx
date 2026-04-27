@@ -52,11 +52,13 @@ export const metadata: Metadata = {
     siteName: "RU Stat Survey",
     title: "Financial Anxiety & Stress Survey",
     description: "Research on financial anxiety and perceived stress among university students.",
+    images: ['/icon.png'],
   },
   twitter: {
     card: "summary_large_image",
     title: "Financial Anxiety & Stress Survey",
     description: "Research on financial anxiety and perceived stress among university students.",
+    images: ['/icon.png'],
   },
   robots: {
     index: true,
@@ -79,11 +81,13 @@ export default function RootLayout({
     >
       <head>
         <StructuredData />
+        <meta
+          name="google-site-verification"
+          content="qOtbQxc0rFY1w94JLUujJ-Xu7uf0Le0us2eQcYarrqY"
+        />
       </head>
       <body className="min-h-full flex flex-col">
-        <ClerkProvider>
-          {children}
-        </ClerkProvider>
+        <ClerkProvider>{children}</ClerkProvider>
       </body>
     </html>
   );

@@ -16,7 +16,7 @@ export default function ShareButton() {
   return (
     <button
       onClick={handleCopy}
-      className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-600 bg-slate-800 text-sm sm:text-base font-semibold text-slate-300 hover:bg-slate-700 hover:border-slate-500 transition-all active:scale-95"
+      className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-600 bg-slate-800 text-sm sm:text-base font-semibold text-slate-300 hover:bg-slate-700 hover:border-slate-500 transition-all active:scale-95 w-full sm:w-auto"
     >
       {copied ? (
         <>
