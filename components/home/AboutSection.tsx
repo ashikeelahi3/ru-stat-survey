@@ -11,10 +11,19 @@ export function AboutSection() {
               ◆
             </span>
           </div>
-          <h2 className="font-playfair text-[1.5rem] sm:text-[1.85rem] font-semibold leading-[1.2] text-slate-100 italic">
+          <h2 className="font-playfair text-[1.5rem] sm:text-[1.85rem] font-semibold leading-[1.2] text-white italic">
             About the study
           </h2>
-          <p className="mt-4 text-sm leading-[1.7] text-slate-400 font-light">
+          <p className="mt-4 text-sm leading-[1.7] text-slate-200 font-light">
+            <a 
+              href="https://ashikeelahi3.netlify.app/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-teal-400 hover:text-teal-300 underline transition-colors"
+            >
+              Ashik E Elahi
+            </a>
+            <br />
             4th year undergraduate research
             <br />
             Dept. of Statistics
@@ -26,7 +35,7 @@ export function AboutSection() {
         </div>
 
         {/* Right */}
-        <div className="text-sm sm:text-base leading-[1.85] text-slate-300 font-light">
+        <div className="text-sm sm:text-base leading-[1.85] text-slate-100 font-light">
           <p>
             Financial pressures and psychological stress are closely intertwined
             for university students — yet how they influence each other remains
@@ -76,7 +85,7 @@ export function AboutSection() {
                 strokeLinecap="round"
               />
             </svg>
-            <p className="text-sm text-teal-300 leading-[1.6]">
+            <p className="text-sm text-teal-200 leading-[1.6]">
               All responses are completely confidential and will only be used
               for research purposes within the Department of Statistics,
               Rajshahi University.

@@ -11,7 +11,7 @@ const VERSION_ORDER: Record<string, number[]> = { A: [0, 2, 1], B: [0, 1, 2] };
 
 const SECTION_ACCENT: Record<string, { bg: string; text: string; dot: string }> = {
   Demographics:               { bg: "bg-violet-900/30",  text: "text-violet-300", dot: "bg-violet-400" },
-  "Financial Anxiety":        { bg: "bg-amber-900/30",   text: "text-amber-300",  dot: "bg-amber-400"  },
+  "Financial Anxiety":        { bg: "bg-indigo-900/30",   text: "text-indigo-300",  dot: "bg-amber-400"  },
   "Perceived Stress (PSS-10)":{ bg: "bg-sky-900/30",     text: "text-sky-300",    dot: "bg-sky-400"    },
 };
 

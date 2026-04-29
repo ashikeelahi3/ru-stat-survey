@@ -86,40 +86,41 @@ export const questionnaireData: QuestionnaireData = {
 
   // ── Student information fields (shown on the pre-survey info form) ──────────
   studentInformation: [
-    { 
-      label: "Name", 
+    {
+      label: "Name",
       labelBn: "নাম",
+      optional: true,
       type: "text",
       validation: {
         pattern: "^[a-zA-Z\\s.]+$",
-        message: "Name should only contain letters and spaces"
-      }
+        message: "Name should only contain letters and spaces",
+      },
     },
-    { 
-      label: "Permanent Address", 
-      labelBn: "স্থায়ী ঠিকানা", 
+    {
+      label: "Permanent Address",
+      labelBn: "স্থায়ী ঠিকানা",
       optional: true,
-      type: "text"
+      type: "text",
     },
-    { 
-      label: "Age", 
+    {
+      label: "Age",
       labelBn: "বয়স",
       type: "number",
       validation: {
         min: 16,
         max: 50,
-        message: "Age must be between 16 and 50"
-      }
+        message: "Age must be between 16 and 50",
+      },
     },
-    { 
-      label: "Department", 
+    {
+      label: "Department",
       labelBn: "বিভাগ",
-      type: "text"
+      type: "text",
     },
-    { 
-      label: "Session", 
+    {
+      label: "Session",
       labelBn: "সেশন",
-      type: "text"
+      type: "text",
     },
   ],
 
@@ -288,7 +289,8 @@ export const questionnaireData: QuestionnaireData = {
         {
           id: "AC",
           questionEn: "Attention check: Please select 4 for this question.",
-          questionBn: "মনোযোগ পরীক্ষা: এই প্রশ্নের জন্য অনুগ্রহ করে 4 নির্বাচন করুন।",
+          questionBn:
+            "মনোযোগ পরীক্ষা: এই প্রশ্নের জন্য অনুগ্রহ করে 4 নির্বাচন করুন।",
           attentionCheck: true,
         },
       ],

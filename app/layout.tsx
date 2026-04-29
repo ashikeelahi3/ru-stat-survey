@@ -38,7 +38,7 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://pss-pfas.pro.bd'),
   title: {
     default: "Financial Anxiety & Stress Survey | Rajshahi University",
     template: "%s | RU Stat Survey"
@@ -49,6 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "https://pss-pfas.pro.bd",
     siteName: "RU Stat Survey",
     title: "Financial Anxiety & Stress Survey",
     description: "Research on financial anxiety and perceived stress among university students.",
@@ -59,6 +60,7 @@ export const metadata: Metadata = {
     title: "Financial Anxiety & Stress Survey",
     description: "Research on financial anxiety and perceived stress among university students.",
     images: ['/icon.png'],
+    site: "https://pss-pfas.pro.bd",
   },
   robots: {
     index: true,

@@ -142,10 +142,10 @@ export default function StudentInfoForm({ onSubmit }: StudentInfoFormProps) {
                   <div className="flex items-center gap-2.5 sm:gap-3">
                     <span className="text-xl sm:text-2xl flex-shrink-0">{FIELD_ICONS[label] ?? "✏️"}</span>
                     <div className="flex-1 min-w-0">
-                      <label className="block text-xs sm:text-sm font-extrabold text-slate-400 uppercase tracking-widest mb-1 sm:mb-1.5 flex items-center gap-1.5">
+                      <label className="block text-xs sm:text-sm font-extrabold text-slate-200 uppercase tracking-widest mb-1 sm:mb-1.5 flex items-center gap-1.5">
                         {label}
                         {optional && (
-                          <span className="normal-case font-normal text-slate-500 tracking-normal">(optional)</span>
+                          <span className="normal-case font-normal text-slate-300 tracking-normal">(optional)</span>
                         )}
                       </label>
                       <input
@@ -159,7 +159,7 @@ export default function StudentInfoForm({ onSubmit }: StudentInfoFormProps) {
                           handleBlur(field);
                         }}
                         placeholder={`Enter your ${label.toLowerCase()}`}
-                        className="w-full text-base sm:text-lg font-semibold text-slate-100 placeholder-slate-600 bg-transparent border-none outline-none"
+                        className="w-full text-base sm:text-lg font-semibold text-slate-100 placeholder-slate-500 bg-transparent border-none outline-none"
                         autoComplete="off"
                         autoCorrect="off"
                         autoCapitalize="words"

@@ -16,8 +16,8 @@ const scales = [
     author: 'Archuleta, Dale & Spann, 2013',
     items: '7 items · Scale 1–7',
     desc: 'Measures the degree to which financial concerns cause anxiety, tension, and worry in your day-to-day life.',
-    accent: 'border-amber-700 bg-amber-900/30',
-    badge: 'bg-amber-900/50 text-amber-300',
+    accent: 'border-indigo-700 bg-indigo-900/30',
+    badge: 'bg-indigo-900/50 text-indigo-300',
   },
 ];
 

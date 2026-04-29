@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   try {
     await submitResponse({ 
       version, 
-      student_name: studentInfo.Name,
+      student_name: studentInfo.Name ?? "Unknown",
       student_address: studentInfo["Permanent Address"],
       student_age: parseInt(studentInfo.Age),
       student_department: studentInfo.Department,
