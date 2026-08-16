@@ -120,7 +120,7 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="min-h-screen bg-slate-900 lg:flex lg:items-start">
       <ProgressBar
         totalSections={sectionOrder.length}
         currentSection={currentSection}
@@ -130,7 +130,7 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
         sectionTitles={sectionTitles}
       />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-20 sm:pb-24">
+      <div className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 sm:pt-6 lg:pt-12 pb-20 sm:pb-24 lg:pb-32">
         {/* Section header */}
         <div className={`${accent.bg} rounded-lg sm:rounded-xl px-4 sm:px-6 py-4 sm:py-5 mb-6 sm:mb-8 border-l-4 border-teal-500 shadow-sm`}>
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-100 mb-2 sm:mb-3">
@@ -167,7 +167,7 @@ export default function SurveyShell({ version }: { version: "A" | "B" }) {
       </div>
 
       {/* Fixed bottom nav */}
-      <div className="fixed bottom-0 inset-x-0 z-20 bg-slate-800 border-t border-slate-700 px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xl" style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}>
+      <div className="fixed bottom-0 inset-x-0 lg:left-72 z-20 bg-slate-800 border-t border-slate-700 px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xl" style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}>
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-2">
           {/* Progress dots */}
           <div className="flex items-center gap-1.5 sm:gap-2">

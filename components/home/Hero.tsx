@@ -29,7 +29,7 @@ export function Hero() {
         </div>
 
         {/* Headline */}
-        <h1 className="font-playfair reveal d1 text-[clamp(2rem,8vw,5.2rem)] font-bold leading-[1.06] tracking-[-0.02em] text-slate-100">
+        <h1 className="font-playfair reveal d1 text-[clamp(1.75rem,7vw,5.2rem)] font-bold leading-[1.1] tracking-[-0.02em] text-slate-100">
           Financial Anxiety
           <br />
           <span className="italic text-teal-400">&amp; Stress</span>
