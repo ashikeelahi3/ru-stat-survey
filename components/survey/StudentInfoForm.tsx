@@ -116,6 +116,7 @@ export default function StudentInfoForm({ onSubmit }: StudentInfoFormProps) {
 
       {/* Form body */}
       <div className="max-w-lg w-full mx-auto px-3 sm:px-4 pt-6 sm:pt-8 pb-24 sm:pb-32 flex-1">
+      {/* <div className="max-w-lg w-full mx-auto px-3 sm:px-4 pt-6 sm:pt-8 pb-24 sm:pb-32 flex-1 overflow-y-auto" style={{ paddingBottom: "max(96px, calc(96px + env(safe-area-inset-bottom)))" }}> */}
         <p className="text-sm sm:text-base font-extrabold text-slate-200 uppercase tracking-widest mb-4 sm:mb-5">
           Your Information
         </p>
