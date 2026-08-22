@@ -8,6 +8,7 @@ import { ExportButton } from "@/components/admin/ExportButton";
 import { QuestionForm } from "@/components/admin/QuestionForm";
 import { getResponses } from "@/lib/supabase/queries";
 import type { DbResponse } from "@/lib/types/db";
+import { Analysis } from "@/components/admin/Analysis";
 
 export default async function AdminDashboard(params: {
   searchParams: Promise<{ search?: string }>;
@@ -61,6 +62,9 @@ export default async function AdminDashboard(params: {
           
           <ResponseTable responses={responses} />
         </div>
+
+        {/* Statistical Analysis Section */}
+        <Analysis responses={responses} />
 
         {/* Question Management Section */}
         {/* <div className="space-y-6">
