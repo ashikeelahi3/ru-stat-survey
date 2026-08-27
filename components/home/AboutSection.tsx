@@ -1,37 +1,49 @@
 'use client';
+import Image from 'next/image';
 
 export function AboutSection() {
   return (
     <section id="about" className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
       <div className="max-w-[56rem] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16 items-start">
         {/* Left */}
-        <div>
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <div className="ornament-rule">
             <span className="font-mono-dm text-sm tracking-[0.2em] text-teal-400">
               ◆
             </span>
           </div>
           <h2 className="font-playfair text-[1.5rem] sm:text-[1.85rem] font-semibold leading-[1.2] text-white italic">
-            About the study
+            About This Research
           </h2>
-          <p className="mt-4 text-sm leading-[1.7] text-slate-200 font-light">
-            <a 
-              href="https://ashikeelahi3.netlify.app/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-teal-400 hover:text-teal-300 underline transition-colors"
-            >
-              Ashik E Elahi
-            </a>
-            <br />
-            4th year undergraduate research
-            <br />
-            Dept. of Statistics
-            <br />
-            Rajshahi University
-            <br />
-            Academic year 2024–25
-          </p>
+
+          <div className="mt-6 p-4 rounded-[10px] border border-slate-700 bg-slate-800/50 w-full">
+            <p className="text-xs font-mono-dm tracking-widest text-slate-400 uppercase mb-3">Conducted by</p>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/ashik.webp"
+                alt="Ashik E Elahi"
+                width={48}
+                height={48}
+                className="rounded-full object-cover ring-2 ring-teal-700 shrink-0"
+              />
+              <p className="text-base leading-[1.7] text-slate-100 font-light text-left">
+                <a
+                  href="https://ashikeelahi3.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-400 hover:text-teal-300 underline transition-colors font-medium"
+                >
+                  Ashik E Elahi
+                </a>
+                <br />
+                Dept. of Statistics
+                <br />
+                Session 2021-22
+                <br />
+                University of Rajshahi
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Right */}

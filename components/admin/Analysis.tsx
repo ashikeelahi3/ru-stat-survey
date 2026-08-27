@@ -223,21 +223,21 @@ export function Analysis({ responses }: AnalysisProps) {
         {/* PFAS */}
         <div>
           <h3 className="text-lg font-semibold text-gray-200 mb-3">Financial Anxiety (PFAS Total Score)</h3>
-          <div className="grid grid-cols-2 gap-4 mb-4">
+          <div className="grid grid-cols-3 gap-4 mb-4">
             <GroupBox label="Version A" s={stats.pfas.statsA} />
             <GroupBox label="Version B" s={stats.pfas.statsB} />
+            <ResultBox ttest={stats.pfas.ttest} />
           </div>
-          <ResultBox ttest={stats.pfas.ttest} />
         </div>
 
         {/* PSS */}
         <div>
           <h3 className="text-lg font-semibold text-gray-200 mb-3">Perceived Stress (PSS Total Score)</h3>
-          <div className="grid grid-cols-2 gap-4 mb-4">
+          <div className="grid grid-cols-3 gap-4 mb-4">
             <GroupBox label="Version A" s={stats.pss.statsA} />
             <GroupBox label="Version B" s={stats.pss.statsB} />
-          </div>
           <ResultBox ttest={stats.pss.ttest} />
+          </div>
         </div>
       </div>
 

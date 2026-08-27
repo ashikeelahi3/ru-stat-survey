@@ -149,7 +149,7 @@ export const questionnaireData: QuestionnaireData = {
             "15,001 - 25,000",
             "25,001 - 35,000",
             "35,001 - 45,000",
-            "More than 50,000",
+            "More than 45,000",
             "Prefer not to say",
           ],
         },
