@@ -49,7 +49,7 @@ export function ResponseTable({ responses }: ResponseTableProps) {
           <p className="text-2xl font-bold text-purple-400">{stats.versionB}</p>
         </div>
         <div className="bg-gray-800 border border-gray-700 rounded-lg p-4">
-          <p className="text-gray-400 text-sm">Avg PFAS</p>
+          <p className="text-gray-400 text-sm">Avg Financial Anxiety (FAS)</p>
           <p className="text-2xl font-bold text-green-400">{stats.avgPFAS}</p>
         </div>
         <div className="bg-gray-800 border border-gray-700 rounded-lg p-4">

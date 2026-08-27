@@ -90,7 +90,7 @@ export function QuestionForm() {
             className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none"
           >
             <option value="demographics">Demographics</option>
-            <option value="financial_anxiety">Financial Anxiety (PFAS)</option>
+            <option value="financial_anxiety">Financial Anxiety (Adapted FAS)</option>
             <option value="pss">Perceived Stress (PSS-10)</option>
           </select>
         </div>

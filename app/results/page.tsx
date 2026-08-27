@@ -56,7 +56,7 @@ export default async function ResultsPage({ searchParams }: Props) {
           interpretation={pssInterp}
         />
         <ScoreCard
-          titleEn="Financial Anxiety Scale (PFAS)"
+          titleEn="Financial Anxiety Scale (Adapted FAS)"
           titleBn="আর্থিক উদ্বেগ পরিমাপ"
           score={pfasScore}
           min={7}

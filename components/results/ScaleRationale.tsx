@@ -43,11 +43,12 @@ export default function ScaleRationale() {
             </p>
           </div>
 
-          {/* PFAS */}
+          {/* Adapted FAS */}
           <div className="bg-slate-700/30 rounded-xl px-4 py-4">
-            <p className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">PFAS — Personal Financial Anxiety Scale</p>
+            <p className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Adapted FAS — Financial Anxiety Scale (adapted)</p>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-3">
-              A 7-item scale measuring anxiety specific to personal financial situations. Its conceptual
+              A 7-item scale measuring anxiety specific to financial situations, adapted from the published
+              Financial Anxiety Scale (two original items retained, five substituted). Its conceptual
               adjacency to stress makes it a strong priming candidate — completing it first is hypothesised
               to activate financially-related stress cognitions.
             </p>

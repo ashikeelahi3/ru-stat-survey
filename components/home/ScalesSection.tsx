@@ -11,9 +11,9 @@ const scales = [
     badge: 'bg-sky-900/50 text-sky-300',
   },
   {
-    code: 'PFAS',
-    full: 'Personal Financial Anxiety Scale',
-    author: 'Archuleta, Dale & Spann, 2013',
+    code: 'Adapted FAS',
+    full: 'Financial Anxiety Scale (adapted)',
+    author: 'Adapted from Archuleta, Dale & Spann, 2013',
     items: '7 items · Scale 1–7',
     desc: 'Measures the degree to which financial concerns cause anxiety, tension, and worry in your day-to-day life.',
     accent: 'border-indigo-700 bg-indigo-900/30',

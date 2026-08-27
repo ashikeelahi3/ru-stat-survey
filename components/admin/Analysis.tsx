@@ -222,7 +222,7 @@ export function Analysis({ responses }: AnalysisProps) {
       <div className="space-y-8">
         {/* PFAS */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-200 mb-3">Financial Anxiety (PFAS Total Score)</h3>
+          <h3 className="text-lg font-semibold text-gray-200 mb-3">Financial Anxiety (Adapted FAS Total Score)</h3>
           <div className="grid grid-cols-3 gap-4 mb-4">
             <GroupBox label="Version A" s={stats.pfas.statsA} />
             <GroupBox label="Version B" s={stats.pfas.statsB} />

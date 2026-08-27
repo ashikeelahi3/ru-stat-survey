@@ -242,7 +242,7 @@ export const questionnaireData: QuestionnaireData = {
       instructions:
         "Please rate each statement on a scale of 1 to 7 (1 = Never and 7 = Always).",
       sourceReference:
-        "Archuleta, K. L., Dale, A., & Spann, S. M. (2013). College students and financial distress: Exploring debt, financial satisfaction, and financial anxiety. Journal of Financial Counseling and Planning, 24(2), 50-62.",
+        "Adapted from the Financial Anxiety Scale (FAS): Archuleta, K. L., Dale, A., & Spann, S. M. (2013). College students and financial distress: Exploring debt, financial satisfaction, and financial anxiety. Journal of Financial Counseling and Planning, 24(2), 50-62. (Seven-item, 1-7 format retained; two original items verbatim, five substituted — see project.md Appendix A.)",
       scale: {
         min: 1,
         max: 7,

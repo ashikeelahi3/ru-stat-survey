@@ -190,7 +190,7 @@ export function ResponseTableClient({ responses }: ResponseTableClientProps) {
                   Count
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  Avg PFAS
+                  Avg FAS
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   Avg PSS
@@ -245,7 +245,7 @@ export function ResponseTableClient({ responses }: ResponseTableClientProps) {
                   Age
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  PFAS
+                  FAS
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   PSS

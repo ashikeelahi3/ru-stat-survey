@@ -3,6 +3,8 @@ export interface Interpretation {
   description: string;
 }
 
+// NOTE: `pfas` here refers to the *adapted* Financial Anxiety Scale (FAS;
+// Archuleta, Dale, & Spann, 2013) — not a "Personal Financial Anxiety Scale".
 export function interpretPfas(score: number): Interpretation {
   if (score <= 20) return { label: "Low", description: "Little to no financial anxiety." };
   if (score <= 35) return { label: "Moderate", description: "Some financial anxiety is affecting your daily life." };
